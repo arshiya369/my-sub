@@ -24,6 +24,8 @@
 https://raw.githubusercontent.com/arshiya369/my-sub/main/sub.txt
 ```
 
+> GitHub's CDN caches raw files for up to 5 minutes, so a fresh commit can take a few minutes to appear on the primary link; the alternative GitHub Raw link below usually updates immediately.
+
 **Mirrors** — use these when GitHub Raw is filtered or slow (CDN mirrors may lag behind the primary by a few minutes to a few hours):
 
 | Mirror | URL |
