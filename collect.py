@@ -14,19 +14,11 @@ from bs4 import BeautifulSoup
 DEFAULT_CHANNELS = [
     "SOSkeyNET",
     "freedom_iran_npv",
-    "Alpha_V2ray_Iran",
     "Farah_VPN",
     "filembad",
     "canfingV2rayNG",
     "v2ray_configs_pool",
-    "Config_magazine",
-    "VPNnobody",
-    "ProxyMtpVPN",
-    "blackRay",
-    "DailyV2RY",
-    "V2Ray_FreedomIran",
     "configV2rayNG",
-    "frev2ray",
     "v2rayngvpn",
 ]
 

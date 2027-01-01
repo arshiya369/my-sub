@@ -10,7 +10,7 @@
 [![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)](.github/workflows/update.yml)
 [![Updated every 15 minutes](https://img.shields.io/badge/schedule-every_15_min-27AE60?style=for-the-badge)](.github/workflows/update.yml)
 
-**Scrapes public proxy configuration links from 16 Telegram channels, verifies live TCP endpoints in parallel, and publishes a Base64 subscription that refreshes every 15 minutes.**
+**Scrapes public proxy configuration links from 8 Telegram channels, verifies live TCP endpoints in parallel, and publishes a Base64 subscription that refreshes every 15 minutes.**
 
 </div>
 
@@ -55,7 +55,7 @@ A GitHub Actions workflow re-runs the collector **every 15 minutes** (GitHub cro
 
 ```mermaid
 flowchart LR
-    A[16 public Telegram channels] --> B[Scrape message text in parallel]
+    A[8 public Telegram channels] --> B[Scrape message text in parallel]
     B --> C[Regex extract config links]
     C --> D[Clean + deduplicate]
     D --> E[Decode host:port · 64 TCP workers]
@@ -65,7 +65,7 @@ flowchart LR
 
 ### Features
 
-- 🌐 **16 public channels** scanned concurrently with retries (configurable via the `CHANNELS` environment variable or the list at the top of `collect.py`)
+- 🌐 **8 public channels** scanned concurrently with retries (configurable via the `CHANNELS` environment variable or the list at the top of `collect.py`)
 - 🔍 Regex-based extraction across `.tgme_widget_message_text` blocks, with trailing punctuation/zero-width characters stripped
 - 🧩 Supports **vmess** (Base64 JSON), **vless / trojan** (URL), **Shadowsocks** (SIP002 and legacy Base64), **hysteria2 / hy2** and **tuic** links
 - ⚡ Concurrent TCP health checks (`ThreadPoolExecutor`, 64 workers, 4s timeout)
@@ -107,13 +107,13 @@ Edit the constants at the top of `collect.py` (or set the `CHANNELS` env var for
 
 | Constant | Default | Description |
 | :--- | :--- | :--- |
-| `CHANNELS` | 16 channels (see `DEFAULT_CHANNELS`) | Public Telegram channels to scan; override with `CHANNELS="chan1,chan2"` |
+| `CHANNELS` | 8 channels (see `DEFAULT_CHANNELS`) | Public Telegram channels to scan; override with `CHANNELS="chan1,chan2"` |
 | `PATTERN` | `(vmess\|vless\|trojan\|ss\|hysteria2\|hy2\|tuic)://...` | Link matching pattern |
 | `TIMEOUT` | `4` | TCP connection timeout in seconds |
 | `WORKERS` | `64` | Parallel health-check threads |
 | `MIN_ALIVE` | `25` | Minimum alive configs required before overwriting `sub.txt` |
 
-Default channels: `SOSkeyNET`, `freedom_iran_npv`, `Alpha_V2ray_Iran`, `Farah_VPN`, `filembad`, `canfingV2rayNG`, `v2ray_configs_pool`, `Config_magazine`, `VPNnobody`, `ProxyMtpVPN`, `blackRay`, `DailyV2RY`, `V2Ray_FreedomIran`, `configV2rayNG`, `frev2ray`, `v2rayngvpn`.
+Default channels: `SOSkeyNET`, `freedom_iran_npv`, `Farah_VPN`, `filembad`, `canfingV2rayNG`, `v2ray_configs_pool`, `configV2rayNG`, `v2rayngvpn`. Each one was verified to publish raw configs in its public preview; the list can be changed at any time in `collect.py` or with the `CHANNELS` environment variable.
 
 ---
 
